@@ -1,13 +1,15 @@
 {
   "name": "viveksd-portfolio",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Vivek SD — software, systems, and a little curiosity.",
+  "description": "Vivek SD \u2014 software, systems, and a little curiosity.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs",
+    "check": "node scripts/check.mjs && node scripts/check-theme.mjs",
     "dev": "node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

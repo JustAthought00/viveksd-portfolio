@@ -2,11 +2,27 @@
   'use strict';
   const { createElement: h, useState, useEffect, useRef } = g.React;
   const c = g.PORTFOLIO;
-  const Arrow = ({ diagonal = false }) => h('span', { 'aria-hidden': 'true', className: 'arrow' }, diagonal ? '↗' : '↗');
+  const Arrow = () => h('span', { 'aria-hidden': true, className: 'arrow' }, '↗');
   const Eyebrow = ({ children, className = '' }) => h('p', { className: 'eyebrow ' + className }, children);
   const External = ({ href, children, className = '' }) => h('a', { href, className }, children, h(Arrow));
-  const SectionHeading = ({ number, label, title }) => h('div', { className: 'section-heading' },
-    h(Eyebrow, null, h('span', null, number), ' / ', label), h('h2', null, title));
+  function ThemeIcon({ name }) {
+    const paths = {
+      light: [h('circle', { key: 'c', cx: 12, cy: 12, r: 4 }), h('path', { key: 'p', d: 'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5' })],
+      dark: [h('path', { key: 'p', d: 'M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z' })],
+      system: [h('rect', { key: 'r', x: 3, y: 4, width: 18, height: 13, rx: 2 }), h('path', { key: 'p', d: 'M8 21h8m-4-4v4' })]
+    };
+    return h('svg', { width: 17, height: 17, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }, paths[name]);
+  }
+  function ThemeControl() {
+    const [choice, setChoice] = useState('system');
+    useEffect(() => {
+      const sync = () => setChoice(g.portfolioTheme.getChoice());
+      sync(); window.addEventListener('portfolio-theme-change', sync);
+      return () => window.removeEventListener('portfolio-theme-change', sync);
+    }, []);
+    return h('div', { className: 'theme-control', role: 'group', 'aria-label': 'Color theme' },
+      ['light', 'dark', 'system'].map(name => h('button', { key: name, type: 'button', title: name[0].toUpperCase() + name.slice(1) + ' theme', 'aria-label': name[0].toUpperCase() + name.slice(1) + ' theme', 'aria-pressed': choice === name, onClick: () => g.portfolioTheme.setChoice(name) }, h(ThemeIcon, { name }))));
+  }
 
   function Nav() {
     const [open, setOpen] = useState(false);
@@ -20,27 +36,29 @@
     }, [open]);
     return h('header', { className: 'header' }, h('div', { className: 'nav-wrap' },
       h('a', { href: '#top', className: 'wordmark', 'aria-label': 'Vivek SD, back to top' }, h('span', { className: 'brand-mark', 'aria-hidden': 'true' }, 'v.'), '~/viveksd'),
-      h('button', { className: 'menu-toggle', ref: menuButton, 'aria-expanded': open, 'aria-controls': 'main-nav', onClick: () => setOpen(!open) }, open ? 'Close −' : 'Menu +'),
       h('nav', { id: 'main-nav', 'aria-label': 'Main navigation', className: open ? 'nav open' : 'nav' },
         [['#projects', 'Work'], ['#about', 'About'], ['#blog', 'Notes'], ['#contact', 'Let’s talk']].map(([href, label]) =>
-          h('a', { key: href, href, className: href === '#contact' ? 'nav-contact' : '', onClick: () => setOpen(false) }, label, href === '#contact' && h(Arrow))))));
+          h('a', { key: href, href, className: href === '#contact' ? 'nav-contact' : '', onClick: () => setOpen(false) }, label, href === '#contact' && h(Arrow)))),
+      h('div', { className: 'nav-tools' }, h(ThemeControl), h('button', { className: 'menu-toggle', ref: menuButton, 'aria-expanded': open, 'aria-controls': 'main-nav', onClick: () => setOpen(!open) }, open ? 'Close' : 'Menu'))));
   }
 
   function Hero() {
     const artifact = c.featured.artifacts[0];
     return h('section', { className: 'hero wrap', 'aria-labelledby': 'hero-title' },
-      h('div', { className: 'hero-topline' }, h(Eyebrow, null, c.name, ' / ', c.role), h('span', { className: 'location' }, c.location, ' ↗')),
-      h('div', { className: 'hero-grid' },
-        h('div', { className: 'hero-copy' },
-          h('h1', { id: 'hero-title' }, 'Just a ', h('em', null, 'thought.'), h('br'), 'Then I', h('br'), ' build it', h('span', { className: 'green-period' }, '.')),
-          h('p', { className: 'intro' }, c.intro),
-          h('div', { className: 'hero-actions' }, h('a', { href: '#everforest', className: 'button button-dark' }, 'Explore my work', h('span', { 'aria-hidden': true }, '↓')), h('a', { href: '#contact', className: 'text-link' }, 'Get in touch', h(Arrow)))),
-        h('a', { href: '#everforest', className: 'hero-art', 'aria-label': 'Explore Everforest, my personal Linux workspace' },
-          h('div', { className: 'art-topline' }, h('span', null, 'ON MY DESKTOP'), h('span', { 'aria-hidden': true }, '01 — 03')),
-          h('div', { className: 'hero-art-title' }, 'A little more', h('br'), h('em', null, 'personal.')),
-          h('div', { className: 'hero-screens' }, h('img', { className: 'hero-wallpaper', src: artifact.image, alt: artifact.alt, width: artifact.width, height: artifact.height, fetchPriority: 'high' }), h('img', { className: 'hero-power', src: c.featured.artifacts[1].image, alt: '', width: 1040, height: 391 })),
-          h('div', { className: 'art-caption' }, h('div', null, h('strong', null, 'Everforest / Hyprland'), h('span', null, 'My tools. My workspace. My way.')), h('span', { className: 'circle-arrow', 'aria-hidden': true }, '↗')))),
-      h('div', { className: 'hero-foot' }, h('p', null, h('span', { className: 'status-dot', 'aria-hidden': true }), c.availability), h('a', { href: '#projects' }, 'SCROLL TO EXPLORE', h('span', { 'aria-hidden': true }, ' ↓'))));
+      h('div', { className: 'hero-copy' },
+        h(Eyebrow, null, h('span', { className: 'status-dot', 'aria-hidden': true }), 'VIVEK SD · SOFTWARE DEVELOPER'),
+        h('h1', { id: 'hero-title' }, 'Built with logic.', h('br'), h('span', null, 'Made with care.')),
+        h('p', { className: 'intro' }, c.intro),
+        h('div', { className: 'hero-actions' }, h('a', { href: '#projects', className: 'button button-dark' }, 'Explore my work', h('span', { 'aria-hidden': true }, '↓')), h('a', { href: '#contact', className: 'button button-secondary' }, 'Let’s talk', h(Arrow)))),
+      h('div', { className: 'workspace-showcase' },
+        h('div', { className: 'workspace-bar' }, h('span', { className: 'window-dots', 'aria-hidden': true }, h('i'), h('i'), h('i')), h('span', null, 'a thought, in progress'), h('span', { className: 'workspace-language' }, 'VIVEK / WORKSPACE')),
+        h('div', { className: 'workspace-grid' },
+          h('div', { className: 'source-panel' }, h('div', { className: 'file-tab' }, h('span', { 'aria-hidden': true }, '⌘'), ' restore.py', h('span', { className: 'source-tag' }, 'SOURCE EXCERPT')),
+            h('div', { className: 'source-code' }, h('span', { className: 'code-comment' }, '# Make the next rebuild reversible.'), h('br'), h('br'), h('span', { className: 'code-keyword' }, 'def '), h('span', { className: 'code-function' }, 'digest'), '(path):', h('br'), '    ', h('span', { className: 'code-keyword' }, 'return '), 'hashlib.sha256(', h('br'), '        path.read_bytes()', h('br'), '    ).hexdigest()'),
+            h('div', { className: 'source-footer' }, h('span', { className: 'source-icon', 'aria-hidden': true }, '↳'), h('p', null, 'The small details', h('br'), h('span', null, 'are the whole point.')))),
+          h('div', { className: 'workspace-preview' }, h('div', { className: 'preview-label' }, h('span', null, 'EVERFOREST / HYPRLAND'), h('span', null, '01')), h('img', { src: artifact.image, alt: artifact.alt, width: artifact.width, height: artifact.height, fetchPriority: 'high' }))),
+        h('a', { className: 'workspace-caption', href: '#everforest' }, h('span', null, 'My daily workspace, thoughtfully rebuilt.'), h('span', null, 'Explore Everforest ', h(Arrow)))),
+      h('div', { className: 'hero-foot' }, h('p', null, 'WEB ENGINEERING', h('span', { 'aria-hidden': true }, '/'), 'PYTHON & AI', h('span', { 'aria-hidden': true }, '/'), 'LINUX TOOLING'), h('span', null, c.location)));
   }
 
   function ArtifactGallery() {
@@ -58,7 +76,7 @@
     const f = c.featured;
     return h('article', { id: 'everforest', className: 'feature' },
       h('div', { className: 'feature-top' },
-        h('div', null, h(Eyebrow, null, '01 / ', f.category), h('h3', null, f.name, h('span', { className: 'feature-asterisk', 'aria-hidden': true }, '✳')), h('p', { className: 'feature-subtitle' }, f.subtitle)),
+        h('div', null, h(Eyebrow, null, '01 / ', f.category), h('h3', null, f.name), h('p', { className: 'feature-subtitle' }, f.subtitle)),
         h('div', { className: 'feature-intro' }, h('p', null, f.summary), h('p', { className: 'mono' }, f.tech), h(External, { href: f.url, className: 'text-link' }, 'Explore the repository'))),
       h(ArtifactGallery),
       h('div', { className: 'case-story' }, h('div', { className: 'case-context' }, h(Eyebrow, null, 'THE IDEA'), h('h4', null, 'A good workspace should be worth keeping.'), h('p', null, f.problem), h('span', { className: 'mono' }, f.date)),
@@ -71,9 +89,9 @@
 
   function ProjectVisual({ kind }) {
     if (kind === 'campus') return h('div', { className: 'campus-visual', role: 'img', 'aria-label': 'Project concept diagram: campus skills, activities, and conversations' },
-      h('span', { className: 'diagram-label mono' }, 'THE IDEA, CONNECTED'),
+      h('span', { className: 'diagram-label mono' }, 'PROJECT CONCEPT'),
       h('div', { className: 'campus-map' }, h('div', { className: 'campus-node node-one' }, 'Share a skill'), h('div', { className: 'campus-node node-two' }, 'Find your people'), h('div', { className: 'campus-center' }, 'GTA', h('span', null, 'GO TO APP')), h('div', { className: 'campus-node node-three' }, 'Make something happen')),
-      h('span', { className: 'diagram-foot mono' }, 'RNSIT / STUDENT SKILL EXCHANGE'));
+      h('span', { className: 'diagram-foot mono' }, 'SKILLS · PEOPLE · POSSIBILITIES'));
     return h('div', { className: 'nlp-visual', role: 'img', 'aria-label': 'Matching pipeline: resume and job description to text similarity and skill overlap, producing a reviewable match' },
       h('span', { className: 'diagram-label mono' }, 'UNDER THE HOOD'),
       h('div', { className: 'pipeline' }, h('div', { className: 'pipeline-inputs' }, h('span', null, 'resume.txt'), h('span', null, 'job_description.txt')), h('div', { className: 'pipeline-arrow', 'aria-hidden': true }, '↓'), h('div', { className: 'pipeline-model' }, h('span', null, 'Text similarity'), h('span', { 'aria-hidden': true }, '+'), h('span', null, 'Skill overlap')), h('div', { className: 'pipeline-arrow', 'aria-hidden': true }, '↓'), h('div', { className: 'pipeline-result' }, 'A match you can inspect', h('span', { 'aria-hidden': true }, '↗'))),
@@ -82,7 +100,7 @@
 
   function SelectedWork() {
     return h('section', { id: 'projects', className: 'work wrap', 'aria-labelledby': 'work-title' },
-      h('div', { className: 'work-heading' }, h('div', null, h(Eyebrow, null, '01 / SELECTED WORK'), h('h2', { id: 'work-title' }, 'Built out of curiosity.')), h('p', null, 'Different problems. The same impulse:', h('br'), 'make something useful, then make it better.')),
+      h('div', { className: 'work-heading' }, h('div', null, h(Eyebrow, null, '01 / SELECTED WORK'), h('h2', { id: 'work-title' }, 'A few thoughts, made real.')), h('p', null, 'Different problems. The same impulse:', h('br'), 'make something useful, then make it better.')),
       h(Feature),
       h('div', { className: 'other-projects' }, c.projects.map(p => h('article', { className: 'project-row ' + p.kind, key: p.name },
         h('div', { className: 'project-copy' }, h(Eyebrow, null, p.number, ' / ', p.category), h('h3', null, p.name), h('h4', null, p.headline), h('p', null, p.description), h('p', { className: 'project-note' }, p.note), h('p', { className: 'mono project-tech' }, p.tech), h(External, { href: p.url, className: 'text-link' }, 'View project on GitHub')),
@@ -91,7 +109,7 @@
 
   function About() {
     return h('section', { id: 'about', className: 'about', 'aria-labelledby': 'about-title' }, h('div', { className: 'wrap about-grid' },
-      h('div', { className: 'about-title' }, h(Eyebrow, null, '02 / THE PERSON BEHIND THE CODE'), h('h2', { id: 'about-title' }, 'A builder.', h('br'), 'Always a', h('br'), h('em', null, 'learner.')), h('p', { className: 'about-signature' }, 'Vivek SD', h('span', null, ' / JustAthought00'))),
+      h('div', { className: 'about-title' }, h(Eyebrow, null, '02 / THE PERSON BEHIND THE CODE'), h('h2', { id: 'about-title' }, 'Curiosity is', h('br'), 'the common', h('br'), h('em', null, 'thread.')), h('p', { className: 'about-signature' }, 'Vivek SD', h('span', null, ' / JustAthought00'))),
       h('div', { className: 'about-copy' }, h('p', { className: 'about-lead' }, c.bio), h('p', null, c.bioSecond),
         h('div', { id: 'experience', className: 'education' }, h(Eyebrow, null, 'EDUCATION / ', c.education.dates), h('h3', null, c.education.title), h('p', null, c.education.place)),
         h('div', { id: 'stack', className: 'stack' }, h(Eyebrow, null, 'MY WORKING TOOLKIT'),

@@ -2,17 +2,26 @@
   "name": "Vivek SD",
   "role": "Software developer & CSE student",
   "location": "Bengaluru, India",
-  "title": "Vivek SD — Software, systems & a little curiosity",
+  "title": "Vivek SD — Software, thoughtfully built",
   "description": "I'm Vivek, a software developer and CSE student in Bengaluru. Explore my work in web applications, Python/NLP, and Linux tooling. Let's build something useful.",
-  "intro": "I'm Vivek, a software developer and CSE student in Bengaluru. I build web applications, explore AI with Python, and make my everyday tools feel like my own.",
+  "intro": "I'm Vivek, a software developer in Bengaluru. I build thoughtful web apps, experiment with Python and AI, and shape the tools I use every day.",
   "availability": "Open to internships, early-career roles & freelance projects",
   "bio": "I like understanding how things fit together, then making them work a little better. That curiosity takes me from a React interface to a Python experiment to the details of my Linux desktop.",
   "bioSecond": "I'm studying Computer Science & Engineering at RNS Institute of Technology. I learn by building, reading the source, and working through the small details that turn an idea into something usable.",
   "email": "vivek@viveksd.dev",
   "links": [
-    { "label": "GitHub", "url": "https://github.com/JustAthought00" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/viveksd/" },
-    { "label": "X / Twitter", "url": "https://x.com/sd5_vivek" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/JustAthought00"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/viveksd/"
+    },
+    {
+      "label": "X / Twitter",
+      "url": "https://x.com/sd5_vivek"
+    }
   ],
   "featured": {
     "name": "Everforest",
@@ -29,18 +38,76 @@
     "validationUrl": "https://github.com/JustAthought00/everforest-dotfiles/blob/main/docs/VALIDATION.md",
     "creditsUrl": "https://github.com/JustAthought00/everforest-dotfiles/blob/main/docs/CREDITS.md",
     "artifacts": [
-      { "id": "wallpaper", "label": "Wallpaper gallery", "image": "assets/everforest-wallpaper.png", "width": 1060, "height": 712, "alt": "Everforest wallpaper picker with a search field, six image previews, and keyboard shortcuts.", "caption": "A visual wallpaper picker with search and keyboard controls. Public repository preview." },
-      { "id": "power", "label": "Session controls", "image": "assets/everforest-power.png", "width": 1040, "height": 391, "alt": "Everforest session menu with Lock, Suspend, Log out, Restart, and Shut down controls.", "caption": "Everyday session actions, grouped in one keyboard-friendly menu. Public repository preview." },
-      { "id": "clipboard", "label": "Clipboard history", "image": "assets/everforest-clipboard.png", "width": 820, "height": 630, "alt": "Everforest clipboard menu using sample entries from the public repository.", "caption": "Clipboard history with sample entries only. Public repository preview." }
+      {
+        "id": "wallpaper",
+        "label": "Wallpaper gallery",
+        "image": "assets/everforest-wallpaper.png",
+        "width": 1060,
+        "height": 712,
+        "alt": "Everforest wallpaper picker with a search field, six image previews, and keyboard shortcuts.",
+        "caption": "A visual wallpaper picker with search and keyboard controls. Public repository preview."
+      },
+      {
+        "id": "power",
+        "label": "Session controls",
+        "image": "assets/everforest-power.png",
+        "width": 1040,
+        "height": 391,
+        "alt": "Everforest session menu with Lock, Suspend, Log out, Restart, and Shut down controls.",
+        "caption": "Everyday session actions, grouped in one keyboard-friendly menu. Public repository preview."
+      },
+      {
+        "id": "clipboard",
+        "label": "Clipboard history",
+        "image": "assets/everforest-clipboard.png",
+        "width": 820,
+        "height": 630,
+        "alt": "Everforest clipboard menu using sample entries from the public repository.",
+        "caption": "Clipboard history with sample entries only. Public repository preview."
+      }
     ]
   },
   "projects": [
-    { "number": "02", "name": "GTA · Go To App", "category": "Web application / Team project", "headline": "Find the talent already on campus.", "description": "I worked with Tarun S, Varun B R, and Vedanth P on a student skill-exchange platform for RNSIT. The project brings skill listings, campus activities, student profiles, and conversations into one place.", "note": "Team-built at RNSIT. Explore the repository for the implementation and project report.", "tech": "React · TypeScript · PostgreSQL", "url": "https://github.com/JustAthought00/gta-rnsit-project", "kind": "campus" },
-    { "number": "03", "name": "AI Resume Screener", "category": "Python / NLP exploration", "headline": "Making the match easier to inspect.", "description": "My resume-matching project explores text similarity and skill overlap in a Streamlit app. It compares a resume with a job description, surfaces missing skills, and reorganizes supplied information into a tailored resume.", "note": "An experimental project using TF–IDF, cosine similarity, and optional sentence embeddings. Scores are heuristics, with no validated hiring outcomes claimed.", "tech": "Python · Streamlit · scikit-learn · NLP", "url": "https://github.com/JustAthought00/AI-Resume-Screener", "kind": "nlp" }
+    {
+      "number": "02",
+      "name": "GTA · Go To App",
+      "category": "Web application / Team project",
+      "headline": "Find the talent already on campus.",
+      "description": "I worked with Tarun S, Varun B R, and Vedanth P on a student skill-exchange platform for RNSIT. The project brings skill listings, campus activities, student profiles, and conversations into one place.",
+      "note": "Team-built at RNSIT. Explore the repository for the implementation and project report.",
+      "tech": "React · TypeScript · PostgreSQL",
+      "url": "https://github.com/JustAthought00/gta-rnsit-project",
+      "kind": "campus"
+    },
+    {
+      "number": "03",
+      "name": "AI Resume Screener",
+      "category": "Python / NLP exploration",
+      "headline": "Making the match easier to inspect.",
+      "description": "My resume-matching project explores text similarity and skill overlap in a Streamlit app. It compares a resume with a job description, surfaces missing skills, and reorganizes supplied information into a tailored resume.",
+      "note": "An experimental project using TF–IDF, cosine similarity, and optional sentence embeddings. Scores are heuristics, with no validated hiring outcomes claimed.",
+      "tech": "Python · Streamlit · scikit-learn · NLP",
+      "url": "https://github.com/JustAthought00/AI-Resume-Screener",
+      "kind": "nlp"
+    }
   ],
-  "education": { "title": "B.E. Computer Science & Engineering", "place": "RNS Institute of Technology · VTU", "dates": "2023–2027" },
+  "education": {
+    "title": "B.E. Computer Science & Engineering",
+    "place": "RNS Institute of Technology · VTU",
+    "dates": "2023–2027"
+  },
   "notes": [
-    { "title": "Making a desktop rebuildable", "description": "Restore steps, backups, and how to roll back a configuration.", "label": "Project guide", "url": "https://github.com/JustAthought00/everforest-dotfiles/blob/main/docs/RESTORE.md" },
-    { "title": "Inside the resume-matching pipeline", "description": "From text extraction to similarity, skill gaps, and tailored output.", "label": "Repository notes", "url": "https://github.com/JustAthought00/AI-Resume-Screener#how-the-system-works" }
+    {
+      "title": "Making a desktop rebuildable",
+      "description": "Restore steps, backups, and how to roll back a configuration.",
+      "label": "Project guide",
+      "url": "https://github.com/JustAthought00/everforest-dotfiles/blob/main/docs/RESTORE.md"
+    },
+    {
+      "title": "Inside the resume-matching pipeline",
+      "description": "From text extraction to similarity, skill gaps, and tailored output.",
+      "label": "Repository notes",
+      "url": "https://github.com/JustAthought00/AI-Resume-Screener#how-the-system-works"
+    }
   ]
 }

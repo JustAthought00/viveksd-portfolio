@@ -1,39 +1,37 @@
-# Review handoff
+# Personal studio — design review
 
-## Implemented
+## Design direction
 
-- Everforest-inspired visual system: warm paper, forest green, serif accents, mono labels, original `~/viveksd` identity.
-- First-person positioning spanning web engineering, Python/NLP, and Linux tooling.
-- Featured Everforest case study with three real public repository screenshots, implementation choices, documented outcomes, and upstream credits.
-- Individually composed GTA team-project and AI Resume Screener sections.
-- About, education, toolkit, published repository guides, direct email, copy-email fallback, and retained public social links.
-- Responsive layouts, keyboard-accessible native controls, Escape support for mobile navigation, visible focus states, reduced-motion styling.
-- Pre-rendered React 18 content, local fonts/runtime/assets, no runtime Babel, updated metadata/favicon/share image.
+Apple-inspired hierarchy and spacious product presentation; Cursor-inspired warm neutrals, mono annotations, and source-level context. Wensity was researched for presentation and interaction ideas. This implementation uses original HTML/CSS/React composition, without copying its paid components or adding its library.
 
-## Checks completed
+References: https://www.apple.com/ · https://cursor.com/ · https://ui.wensity.com/
 
-- Production build: `node scripts/build.mjs`.
-- Static audit: `node scripts/check.mjs` — passed.
-- JavaScript syntax checks — passed.
-- 17 unique IDs; original anchors retained; 23 rendered links inspected.
-- Local image/runtime/font assets exist; all source screenshot dimensions checked against PNG headers.
-- Main text contrast ratios: body 10.82:1, muted 5.37:1, dark body 7.64:1, dark labels 7.24:1, contact 6.31:1.
-- Social sharing PNG inspected visually at 1200×630.
-- Authored-source secret-pattern scan — passed.
-- Independent read-only source review completed; fixes applied for narrow headline wrapping, diagram accessible names, dark-section focus contrast, and gallery label size.
-- `git diff --check` — passed.
+The first screen introduces Vivek as a software developer. A large, two-line headline leads into a real public project artifact and an excerpt from its restoration tooling. Work, About, Notes, and Contact retain their established anchors. The original Everforest version remains on its separate review branch.
 
-## Not completed in this environment
+## Designer critique
 
-- Live baseline rendering: browser host unavailable; live URL also could not be fetched through web tools.
-- Local HTTP preview: listening on 127.0.0.1:4173 rejected with EPERM.
-- Vercel preview: connected account has an unauthorized, different account scope; no deployment attempted.
-- Real desktop/mobile layout inspection, browser keyboard/interaction checks, reduced-motion emulation, external profile reachability, and final desktop/mobile screenshots.
+- **Hierarchy:** One dominant headline, one primary call to action, then a concrete artifact. Supporting technical annotations are secondary to the work.
+- **Personal identity:** Preserves the `~/viveksd` signature, uses actual Linux tooling as the hero subject, and retains a first-person story. Inspiration from product sites supports the subject rather than introducing borrowed branding.
+- **Rhythm:** A broad feature case study, alternating secondary project layouts, a quieter About section, text-led notes, and an open contact section provide distinct stages without a repeated card grid.
+- **Material and color:** Translucent navigation, restrained rounded edges, fine separators, and shallow shadows. Light uses warm whites; dark uses near-black surfaces with readable muted text. Copper accents are reserved for small highlights and interaction cues.
+- **Interaction:** Explicit light/dark/system choices, native buttons, selected-state indicators, stable-size screenshot gallery, copy-email fallback, and limited entrance/hover motion. Reduced motion disables animation and smooth scrolling.
+- **Mobile:** The decorative code panel yields space to the real screenshot. Content order remains project copy then artifact. Controls wrap rather than forcing horizontal scrolling.
+- **Remaining tradeoff:** Secondary project visuals are clearly labeled conceptual diagrams. Real GTA and NLP screenshots would strengthen the evidence when suitable public captures are available. Individual GTA contributions remain unspecified rather than inferred.
 
-`index.html` is a complete local preview that can be opened directly. `dist/` contains the production artifact. Nothing has been deployed to viveksd.dev. Source is saved to the separate `redesign/everforest-workshop` review branch.
+## Validation and refinements
 
-## Final visual acceptance pass
+- Production React static build passes.
+- Static audit passes: metadata, legacy anchors, unique IDs, asset references, image dimensions, JavaScript parsing, and accessibility hooks.
+- Both palettes: ink, muted, secondary, and accent text exceed 4.5:1 on background, surface, and soft-surface colors. Focus colors exceed 3:1 on these surfaces.
+- Theme runtime tests pass: default OS preference, saved values, OS changes, explicit override, local persistence, cross-tab storage updates, invalid values, cleared storage, and denied localStorage.
+- Independent read-only design/accessibility review performed. Its faint-text contrast issue was fixed; theme and gallery selected states now include visible indicators and forced-colors support. Narrow-screen control labels and source-code sizing were increased. A short-desktop-height layout tightens the hero so more of the real project is visible immediately.
 
-Open the page at 1440×1000, 1280×900, 768×1024, 390×844, and 320×740. Check hero wraps, screenshot crops/legibility, horizontal overflow, and spacing. Test Tab navigation, skip link, mobile menu and Escape, all artifact selectors, full-size image links, email, clipboard success/failure, and reduced motion. Capture full-page desktop and mobile PNGs only after this pass.
+## Verification boundary
 
-Review degree dates, monitored email, and exact GTA contributions with the owner before production. See `CONTENT-SOURCES.md`.
+This is a source- and metric-based design review. The available browser host still reports unavailable. No rendered desktop/mobile review or final browser screenshots are claimed. Existing localhost restrictions also prevent starting a review server in this task environment.
+
+The complete built preview is copied to `/home/vivek/Downloads/viveksd-studio-preview/index.html`, where Zen's Flatpak filesystem permissions permit access. Open that file and review light, dark, and system modes. Check at 1440, 1280, 768, 390, and 320 CSS pixels, then verify menu Escape, keyboard focus, screenshot switching, contact links, and copy email. Capture final screenshots after this visual pass.
+
+## Release status
+
+Saved for review on `redesign/studio-light-dark`. No merge or production deployment is part of this revision. The site content remains based on the public evidence listed in `CONTENT-SOURCES.md`.

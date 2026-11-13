@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#f4f3eb"/>
-<rect x="870" width="330" height="630" fill="#263c33"/>
-<path d="M56 110H812M56 532H812" stroke="#cbd0c1"/>
-<text x="56" y="72" font-family="monospace" font-size="24" fill="#233b32">~/viveksd</text>
-<text x="56" y="178" font-family="sans-serif" font-size="18" fill="#58675d">VIVEK SD / SOFTWARE DEVELOPER</text>
-<text x="50" y="291" font-family="Georgia,serif" font-style="italic" font-size="89" fill="#233b32">Just a thought.</text>
-<text x="50" y="395" font-family="sans-serif" font-size="88" letter-spacing="-4" fill="#233b32">Then I build it.</text>
-<text x="56" y="474" font-family="sans-serif" font-size="23" fill="#58675d">Software, systems &amp; a little curiosity.</text>
-<text x="56" y="581" font-family="monospace" font-size="18" fill="#58675d">BENGALURU, INDIA</text>
-<text x="665" y="581" font-family="monospace" font-size="18" fill="#58675d">viveksd.dev</text>
-<rect x="934" y="225" width="200" height="200" rx="2" stroke="#c8d998" fill="none"/>
-<text x="962" y="369" font-family="Georgia,serif" font-size="150" font-style="italic" fill="#c8d998">v.</text>
+<rect width="1200" height="630" fill="#f8f8f5"/>
+<path d="M64 105H1136M64 534H1136" stroke="#ddddd5"/>
+<rect x="64" y="41" width="34" height="34" rx="9" fill="#242421"/>
+<text x="71" y="68" fill="#fafaf6" font-family="Georgia,serif" font-size="29" font-style="italic">v.</text>
+<text x="113" y="66" font-family="monospace" font-size="19" fill="#242421">~/viveksd</text>
+<text x="894" y="66" font-family="monospace" font-size="14" fill="#666660">SOFTWARE DEVELOPER</text>
+<text x="60" y="270" font-family="sans-serif" font-size="100" font-weight="500" letter-spacing="-5" fill="#242421">Built with logic.</text>
+<text x="60" y="385" font-family="sans-serif" font-size="100" font-weight="500" letter-spacing="-5" fill="#666660">Made with care.</text>
+<circle cx="73" cy="466" r="5" fill="#99421f"/>
+<text x="91" y="473" font-family="sans-serif" font-size="21" fill="#666660">Web engineering. Python &amp; AI. Linux tooling.</text>
+<text x="64" y="583" font-family="monospace" font-size="16" fill="#666660">VIVEK SD / BENGALURU</text>
+<text x="960" y="583" font-family="monospace" font-size="16" fill="#666660">viveksd.dev</text>
 </svg>

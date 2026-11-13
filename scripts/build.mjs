@@ -18,7 +18,9 @@ const html = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#263c33">
+  <meta name="theme-color" content="#f8f8f5">
+  <meta name="color-scheme" content="light dark">
+  <script src="theme.js"></script>
   <title>${escape(content.title)}</title>
   <meta name="description" content="${escape(content.description)}">
   <link rel="canonical" href="https://viveksd.dev/">
@@ -31,7 +33,7 @@ const html = `<!DOCTYPE html>
   <meta property="og:image" content="https://viveksd.dev/assets/social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Vivek SD — Just a thought. Then I build it. Software, systems, and a little curiosity.">
+  <meta property="og:image:alt" content="Vivek SD — Built with logic. Made with care. Software, systems, and a little curiosity.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escape(content.title)}">
   <meta name="twitter:description" content="${escape(content.description)}">
@@ -52,7 +54,7 @@ const html = `<!DOCTYPE html>
 fs.writeFileSync(path.join(root, 'index.html'), html);
 const dist = path.join(root, 'dist');
 fs.mkdirSync(dist, { recursive: true });
-for (const file of ['index.html', 'styles.css', 'app.js', 'assets', 'robots.txt', 'sitemap.xml']) {
+for (const file of ['index.html', 'styles.css', 'app.js', 'theme.js', 'assets', 'robots.txt', 'sitemap.xml']) {
   fs.cpSync(path.join(root, file), path.join(dist, file), { recursive: true });
 }
 fs.mkdirSync(path.join(dist, 'vendor'), { recursive: true });
